@@ -1,4 +1,4 @@
-import{c as i,j as e,B as a,s as t}from"./index-DjxCVxNv.js";import{b as n,L as s}from"./react-vendor-DnNOhBtu.js";import"./motion-BSdLxqQx.js";/**
+import{c as i,j as e,B as a,s as t}from"./index-CPDrXmZB.js";import{b as n,L as s}from"./react-vendor-DnNOhBtu.js";import"./motion-BSdLxqQx.js";/**
  * @license lucide-react v0.487.0 - ISC
  *
  * This source code is licensed under the ISC license.

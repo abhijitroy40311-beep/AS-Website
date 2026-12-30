@@ -81,7 +81,7 @@ export function CTASection({
                   <div className="mt-1 space-y-1 text-sm font-medium text-white">
                     {siteConfig.contact.phone && (
                       <a
-                        href={`tel:${siteConfig.contact.phone}`}
+                        href={`tel:${siteConfig.contact.phone.replace(/\s+/g, "")}`}
                         className="block hover:text-brand-yellow"
                       >
                         {siteConfig.contact.phone}

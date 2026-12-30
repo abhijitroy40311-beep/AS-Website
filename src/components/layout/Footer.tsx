@@ -93,7 +93,7 @@ export function Footer() {
                   {siteConfig.contact.phone && (
                     <p>
                       <a
-                        href={`tel:${siteConfig.contact.phone}`}
+                        href={`tel:${siteConfig.contact.phone.replace(/\s+/g, "")}`}
                         className="transition-colors hover:text-white"
                       >
                         {siteConfig.contact.phone}

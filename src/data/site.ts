@@ -9,8 +9,8 @@ export const siteConfig = {
   contactFormEndpoint: (import.meta.env.VITE_CONTACT_FORM_ENDPOINT ?? "").trim(),
   contact: {
     email: (import.meta.env.VITE_CONTACT_EMAIL ?? "").trim(),
-    phone: (import.meta.env.VITE_CONTACT_PHONE ?? "").trim(),
-    whatsapp: (import.meta.env.VITE_WHATSAPP_NUMBER ?? "").trim(),
+    phone: (import.meta.env.VITE_CONTACT_PHONE ?? "+91 7439 423 488").trim(),
+    whatsapp: (import.meta.env.VITE_WHATSAPP_NUMBER ?? "+91 7439 423 488").trim(),
   },
   socials: [
     { label: "LinkedIn", href: (import.meta.env.VITE_SOCIAL_LINKEDIN ?? "").trim() },
