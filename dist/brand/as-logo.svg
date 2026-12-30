@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 132 68" fill="none" role="img" aria-label="Avijit Sarkar AS monogram">
+  <defs>
+    <linearGradient id="as-cyan-blue" x1="42" y1="6" x2="108" y2="54" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#00D9FF" />
+      <stop offset="58%" stop-color="#075BFF" />
+      <stop offset="100%" stop-color="#00B8FF" />
+    </linearGradient>
+    <linearGradient id="as-white" x1="8" y1="4" x2="96" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#DCE7F7" />
+    </linearGradient>
+  </defs>
+
+  <!-- Stylized slanted A -->
+  <path
+    d="M4 62L36.5 6H55.5L63.5 23.5L52 29.5L44.2 14.5L22.2 51.5H49L44 62H4Z"
+    fill="url(#as-white)"
+  />
+
+  <!-- Dynamic interlocking cyan-to-electric-blue crossbar & upper S sweep -->
+  <path
+    d="M27 40.5L59 24.5C65.5 21.2 72.5 19.5 80.5 19.5H122L116 30.5H78C72.8 30.5 69 31.8 66.2 34L27 40.5Z"
+    fill="url(#as-cyan-blue)"
+  />
+
+  <!-- Upper white cap of S -->
+  <path
+    d="M73.5 6H126L119.8 17.5H75.2C66.5 17.5 60.2 20.8 57.5 26.2L50.8 14.8C55.5 9.2 63.6 6 73.5 6Z"
+    fill="url(#as-white)"
+  />
+
+  <!-- Lower S body turning into crisp electric-cyan-edged white tail -->
+  <path
+    d="M66.2 34H106.5C119.2 34 125.5 40.8 121.4 49.8C117.7 57.8 109.2 62 96.5 62H53.5L59.8 50.2H97.5C103.8 50.2 108 48.3 109.2 45.2C110.3 42.4 107.8 40.4 102.6 40.4H70.2C62.2 40.4 55.8 37.8 52.8 32.8L66.2 34Z"
+    fill="url(#as-white)"
+  />
+
+  <!-- Accent electric-blue lower slash reinforcing A->S interlock -->
+  <path
+    d="M52.8 32.8H75.5C71.5 36.2 69.2 38.2 67.2 40.4H50.5L52.8 32.8Z"
+    fill="#075BFF"
+  />
+</svg>
