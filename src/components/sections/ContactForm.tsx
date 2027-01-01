@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { AlertCircle, ArrowUpRight, CheckCircle2, Info, Loader2 } from "lucide-react";
+import { AlertCircle, CheckCircle2, Info, Loader2 } from "lucide-react";
 import { contactSchema, SERVICE_OPTIONS } from "@/lib/contact-schema";
 import type { ServiceOption } from "@/data/services";
 import { siteConfig } from "@/data/site";
@@ -75,10 +75,7 @@ export function ContactForm({
     }
 
     if (website.length > 0) {
-      setSubmitState({
-        status: "error",
-        message: "Enquiry could not be processed.",
-      });
+      setSubmitState({ status: "error", message: "Enquiry could not be processed." });
       return;
     }
 
@@ -92,7 +89,6 @@ export function ContactForm({
 
     setFieldErrors({});
 
-    // Honest unconfigured check — never pretends to submit without a real endpoint
     if (!siteConfig.contactFormEndpoint) {
       setSubmitState({
         status: "unconfigured",
@@ -157,15 +153,15 @@ export function ContactForm({
   };
 
   const inputBase =
-    "mt-2 w-full rounded-xl border bg-[#040c1e] px-4 py-3 text-sm text-white placeholder:text-brand-muted/55 transition-colors focus:border-brand-cyan focus:outline-none focus:ring-2 focus:ring-brand-cyan/25";
+    "mt-2 w-full rounded-sm border bg-white px-4 py-3 font-sans text-sm text-brand-ink placeholder:text-brand-ink-muted/60 transition-colors focus:border-brand-gold focus:outline-none focus:ring-2 focus:ring-brand-gold/25";
 
   return (
     <form
       onSubmit={handleSubmit}
       noValidate
-      className="rounded-3xl border border-white/12 bg-gradient-to-b from-[#081734]/92 to-[#040a18]/98 p-6 shadow-[0_28px_80px_rgba(0,0,0,0.45)] sm:p-8 lg:p-9"
+      className="rounded-sm border border-black/8 bg-brand-beige p-7 sm:p-9 lg:p-10"
     >
-      {/* Honeypot field hidden from legitimate users and assistive tech */}
+      {/* Honeypot */}
       <div className="sr-only" aria-hidden="true">
         <label htmlFor="contact-website">Leave this field empty</label>
         <input
@@ -183,9 +179,9 @@ export function ContactForm({
         <div>
           <label
             htmlFor="contact-full-name"
-            className="block font-mono text-[11px] uppercase tracking-[0.16em] text-brand-muted"
+            className="block font-sans text-[11px] font-semibold uppercase tracking-[0.16em] text-brand-ink"
           >
-            Full Name <span className="text-brand-yellow">*</span>
+            Full Name <span className="text-brand-gold-deep">*</span>
           </label>
           <input
             id="contact-full-name"
@@ -203,11 +199,11 @@ export function ContactForm({
             placeholder="Your full name"
             className={cn(
               inputBase,
-              fieldErrors.fullName ? "border-rose-400/70" : "border-white/14"
+              fieldErrors.fullName ? "border-rose-500" : "border-black/14"
             )}
           />
           {fieldErrors.fullName && (
-            <p id="error-full-name" className="mt-1.5 text-xs text-rose-300">
+            <p id="error-full-name" className="mt-1.5 text-xs text-rose-700">
               {fieldErrors.fullName}
             </p>
           )}
@@ -216,9 +212,9 @@ export function ContactForm({
         <div>
           <label
             htmlFor="contact-email"
-            className="block font-mono text-[11px] uppercase tracking-[0.16em] text-brand-muted"
+            className="block font-sans text-[11px] font-semibold uppercase tracking-[0.16em] text-brand-ink"
           >
-            Email Address <span className="text-brand-yellow">*</span>
+            Email Address <span className="text-brand-gold-deep">*</span>
           </label>
           <input
             id="contact-email"
@@ -236,11 +232,11 @@ export function ContactForm({
             placeholder="you@company.com"
             className={cn(
               inputBase,
-              fieldErrors.email ? "border-rose-400/70" : "border-white/14"
+              fieldErrors.email ? "border-rose-500" : "border-black/14"
             )}
           />
           {fieldErrors.email && (
-            <p id="error-email" className="mt-1.5 text-xs text-rose-300">
+            <p id="error-email" className="mt-1.5 text-xs text-rose-700">
               {fieldErrors.email}
             </p>
           )}
@@ -251,7 +247,7 @@ export function ContactForm({
         <div>
           <label
             htmlFor="contact-business"
-            className="block font-mono text-[11px] uppercase tracking-[0.16em] text-brand-muted"
+            className="block font-sans text-[11px] font-semibold uppercase tracking-[0.16em] text-brand-ink"
           >
             Business Name
           </label>
@@ -268,7 +264,7 @@ export function ContactForm({
             placeholder="Optional"
             className={cn(
               inputBase,
-              fieldErrors.businessName ? "border-rose-400/70" : "border-white/14"
+              fieldErrors.businessName ? "border-rose-500" : "border-black/14"
             )}
           />
         </div>
@@ -276,9 +272,9 @@ export function ContactForm({
         <div>
           <label
             htmlFor="contact-service"
-            className="block font-mono text-[11px] uppercase tracking-[0.16em] text-brand-muted"
+            className="block font-sans text-[11px] font-semibold uppercase tracking-[0.16em] text-brand-ink"
           >
-            Service Interested In <span className="text-brand-yellow">*</span>
+            Service Interested In <span className="text-brand-gold-deep">*</span>
           </label>
           <select
             id="contact-service"
@@ -293,11 +289,11 @@ export function ContactForm({
             className={cn(
               inputBase,
               "appearance-none",
-              fieldErrors.service ? "border-rose-400/70" : "border-white/14"
+              fieldErrors.service ? "border-rose-500" : "border-black/14"
             )}
           >
             {SERVICE_OPTIONS.map((option) => (
-              <option key={option} value={option} className="bg-[#071329] text-white">
+              <option key={option} value={option}>
                 {option}
               </option>
             ))}
@@ -308,9 +304,9 @@ export function ContactForm({
       <div className="mt-5">
         <label
           htmlFor="contact-details"
-          className="block font-mono text-[11px] uppercase tracking-[0.16em] text-brand-muted"
+          className="block font-sans text-[11px] font-semibold uppercase tracking-[0.16em] text-brand-ink"
         >
-          Project Details <span className="text-brand-yellow">*</span>
+          Project Details <span className="text-brand-gold-deep">*</span>
         </label>
         <textarea
           id="contact-details"
@@ -328,11 +324,11 @@ export function ContactForm({
           className={cn(
             inputBase,
             "resize-y",
-            fieldErrors.details ? "border-rose-400/70" : "border-white/14"
+            fieldErrors.details ? "border-rose-500" : "border-black/14"
           )}
         />
         {fieldErrors.details && (
-          <p id="error-details" className="mt-1.5 text-xs text-rose-300">
+          <p id="error-details" className="mt-1.5 text-xs text-rose-700">
             {fieldErrors.details}
           </p>
         )}
@@ -342,9 +338,9 @@ export function ContactForm({
       {submitState.status === "success" && (
         <div
           role="status"
-          className="mt-5 flex items-start gap-3 rounded-xl border border-emerald-400/35 bg-emerald-500/10 px-4 py-3 text-sm text-emerald-100"
+          className="mt-5 flex items-start gap-3 rounded-sm border border-emerald-700/30 bg-emerald-50 px-4 py-3 text-sm text-emerald-900"
         >
-          <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" aria-hidden="true" />
+          <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-700" aria-hidden="true" />
           <span>{submitState.message}</span>
         </div>
       )}
@@ -352,12 +348,12 @@ export function ContactForm({
       {submitState.status === "unconfigured" && (
         <div
           role="status"
-          className="mt-5 flex items-start gap-3 rounded-xl border border-brand-yellow/40 bg-brand-yellow/10 px-4 py-3 text-sm text-brand-yellow"
+          className="mt-5 flex items-start gap-3 rounded-sm border border-brand-gold/70 bg-white px-4 py-3 text-sm text-brand-ink"
         >
-          <Info className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+          <Info className="mt-0.5 h-4 w-4 shrink-0 text-brand-gold-deep" aria-hidden="true" />
           <div>
             <p className="font-semibold">Backend not connected yet</p>
-            <p className="mt-1 text-xs leading-relaxed text-white/85">
+            <p className="mt-1 text-xs leading-relaxed text-brand-ink-muted">
               {submitState.message}
             </p>
           </div>
@@ -367,46 +363,38 @@ export function ContactForm({
       {submitState.status === "error" && (
         <div
           role="alert"
-          className="mt-5 flex items-start gap-3 rounded-xl border border-rose-400/40 bg-rose-500/10 px-4 py-3 text-sm text-rose-100"
+          className="mt-5 flex items-start gap-3 rounded-sm border border-rose-600/35 bg-rose-50 px-4 py-3 text-sm text-rose-900"
         >
-          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-300" aria-hidden="true" />
+          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-700" aria-hidden="true" />
           <span>{submitState.message}</span>
         </div>
       )}
 
-      <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <button
-          type="submit"
-          disabled={submitState.status === "submitting"}
-          className="group inline-flex w-full items-center justify-center gap-2 rounded-full bg-brand-yellow px-7 py-3.5 text-sm font-semibold text-brand-bg transition-all hover:bg-[#ffe055] disabled:cursor-not-allowed disabled:opacity-65 sm:w-auto"
-        >
-          {submitState.status === "submitting" ? (
-            <>
-              <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
-              Sending Enquiry...
-            </>
-          ) : (
-            <>
-              Start a Conversation
-              <ArrowUpRight
-                className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                aria-hidden="true"
-              />
-            </>
-          )}
-        </button>
+      <button
+        type="submit"
+        disabled={submitState.status === "submitting"}
+        className="mt-6 flex w-full items-center justify-center gap-2 rounded-sm bg-brand-dark px-7 py-4 font-sans text-xs font-semibold uppercase tracking-[0.2em] text-brand-light transition-colors hover:bg-[#24272d] disabled:cursor-not-allowed disabled:opacity-65"
+      >
+        {submitState.status === "submitting" ? (
+          <>
+            <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+            Sending Enquiry...
+          </>
+        ) : (
+          "Start a Conversation"
+        )}
+      </button>
 
-        <p className="text-xs text-brand-muted">
-          Protected against spam. Read the{" "}
-          <Link
-            to="/privacy"
-            className="text-brand-cyan underline decoration-brand-cyan/40 underline-offset-4 hover:decoration-brand-cyan"
-          >
-            Privacy Policy
-          </Link>
-          .
-        </p>
-      </div>
+      <p className="mt-4 text-center font-sans text-xs text-brand-ink-muted">
+        Protected against spam. Read our{" "}
+        <Link
+          to="/privacy"
+          className="font-medium text-brand-ink underline decoration-brand-gold underline-offset-4 hover:text-brand-gold-deep"
+        >
+          Privacy Policy
+        </Link>
+        .
+      </p>
     </form>
   );
 }

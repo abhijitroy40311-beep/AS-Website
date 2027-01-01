@@ -15,9 +15,9 @@ async function main() {
   body {
     width: 1200px;
     height: 630px;
-    background: #030713;
-    color: #ffffff;
-    font-family: "Segoe UI", Arial, sans-serif;
+    background: #0E0F11;
+    color: #F7F4EE;
+    font-family: Georgia, "Times New Roman", serif;
     overflow: hidden;
     position: relative;
     display: flex;
@@ -29,18 +29,18 @@ async function main() {
     position: absolute;
     inset: 0;
     background-image:
-      linear-gradient(to right, rgba(170,183,204,0.06) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(170,183,204,0.06) 1px, transparent 1px);
-    background-size: 64px 64px;
-    mask-image: radial-gradient(ellipse 80% 80% at 50% 40%, #000 35%, transparent 100%);
+      linear-gradient(to right, rgba(198,161,91,0.06) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(198,161,91,0.06) 1px, transparent 1px);
+    background-size: 72px 72px;
+    mask-image: radial-gradient(ellipse 80% 80% at 50% 40%, #000 30%, transparent 100%);
   }
   .glow {
     position: absolute;
     top: -180px;
-    left: 160px;
-    width: 900px;
-    height: 520px;
-    background: radial-gradient(ellipse, rgba(7,91,255,0.28), transparent 68%);
+    right: -120px;
+    width: 820px;
+    height: 540px;
+    background: radial-gradient(ellipse, rgba(198,161,91,0.22), transparent 68%);
     pointer-events: none;
   }
   .top {
@@ -50,37 +50,37 @@ async function main() {
     gap: 20px;
   }
   .brand-text {
-    font-size: 28px;
-    font-weight: 700;
-    letter-spacing: -0.02em;
+    font-size: 32px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
   }
   .eyebrow {
     margin-top: 4px;
-    font-size: 13px;
-    letter-spacing: 0.2em;
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 12px;
+    letter-spacing: 0.24em;
     text-transform: uppercase;
-    color: #00D9FF;
+    color: #DFBE7E;
   }
   .center {
     position: relative;
-    max-width: 940px;
+    max-width: 960px;
   }
   h1 {
-    font-size: 74px;
-    line-height: 1.04;
-    font-weight: 700;
-    letter-spacing: -0.035em;
+    font-size: 80px;
+    line-height: 1.03;
+    font-weight: 500;
+    letter-spacing: -0.02em;
   }
   .accent {
-    background: linear-gradient(90deg, #00D9FF 0%, #65D4FF 45%, #FFD21C 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
+    color: #DFBE7E;
   }
   .sub {
-    margin-top: 26px;
-    font-size: 25px;
+    margin-top: 24px;
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 23px;
     line-height: 1.45;
-    color: #AAB7CC;
+    color: #B8B2A6;
     max-width: 820px;
   }
   .bottom {
@@ -88,18 +88,19 @@ async function main() {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    border-top: 1px solid rgba(255,255,255,0.12);
+    border-top: 1px solid rgba(255,255,255,0.14);
     padding-top: 24px;
-    font-size: 17px;
-    color: #AAB7CC;
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 16px;
+    color: #B8B2A6;
   }
   .pill {
     padding: 8px 20px;
-    border-radius: 999px;
-    border: 1px solid rgba(0,217,255,0.35);
-    color: #00D9FF;
-    font-size: 14px;
-    letter-spacing: 0.14em;
+    border-radius: 2px;
+    border: 1px solid rgba(198,161,91,0.45);
+    color: #DFBE7E;
+    font-size: 13px;
+    letter-spacing: 0.18em;
     text-transform: uppercase;
   }
 </style>

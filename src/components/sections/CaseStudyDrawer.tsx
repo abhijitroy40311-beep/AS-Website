@@ -49,10 +49,10 @@ export function CaseStudyDrawer({
             exit={{ x: "100%" }}
             transition={{ duration: 0.36, ease: [0.22, 1, 0.36, 1] }}
             onClick={(e) => e.stopPropagation()}
-            className="flex h-full w-full max-w-2xl flex-col overflow-y-auto border-l border-white/12 bg-[#050c1d] shadow-2xl outline-none"
+            className="flex h-full w-full max-w-2xl flex-col overflow-y-auto border-l border-brand-gold/25 bg-brand-dark shadow-2xl outline-none"
           >
             {/* Header */}
-            <div className="sticky top-0 z-10 flex items-center justify-between border-b border-white/10 bg-[#050c1d]/95 px-6 py-4 backdrop-blur-md sm:px-8">
+            <div className="sticky top-0 z-10 flex items-center justify-between border-b border-white/10 bg-brand-dark/95 px-6 py-4 backdrop-blur-md sm:px-8">
               <div className="flex items-center gap-2.5">
                 <span className="font-mono text-xs text-brand-cyan">
                   {project.index}
@@ -137,7 +137,7 @@ export function CaseStudyDrawer({
             </div>
 
             {/* Footer CTA */}
-            <div className="sticky bottom-0 border-t border-white/10 bg-[#050c1d]/95 px-6 py-4 backdrop-blur-md sm:px-8">
+            <div className="sticky bottom-0 border-t border-white/10 bg-brand-dark/95 px-6 py-4 backdrop-blur-md sm:px-8">
               <button
                 type="button"
                 onClick={() => onEnquireSimilar(project)}

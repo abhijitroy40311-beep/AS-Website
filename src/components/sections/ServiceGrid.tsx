@@ -1,6 +1,3 @@
-"use client";
-
-import { SectionHeader } from "@/components/ui/SectionHeader";
 import { ServiceCard } from "@/components/sections/ServiceCard";
 import { services, type ServiceItem, type ServiceOption } from "@/data/services";
 import { useSmoothScroll } from "@/hooks/useSmoothScroll";
@@ -20,26 +17,29 @@ export function ServiceGrid({ onChooseService }: ServiceGridProps) {
   return (
     <section
       id="services"
-      className="relative border-t border-white/8 bg-brand-bg py-24 sm:py-28 lg:py-32"
+      className="border-y border-black/8 bg-brand-cream py-24 sm:py-28 lg:py-32"
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
-        <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-          <SectionHeader
-            eyebrow="Services in India"
-            title="Website Design, SEO & Digital Growth Solutions."
-            description="From custom business websites and technical SEO to structured lead generation funnels, every solution is built around your growth."
-          />
-          <p className="hidden max-w-xs text-right font-mono text-[11px] uppercase tracking-[0.16em] text-brand-muted lg:block">
-            Four connected pillars built to turn attention into enquiries.
+        <div className="mx-auto max-w-3xl text-center">
+          <p className="inline-flex items-center gap-3 font-sans text-[11px] font-semibold uppercase tracking-[0.26em] text-brand-gold-deep">
+            <span className="h-[1px] w-6 bg-brand-gold" aria-hidden="true" />
+            Our Services
+            <span className="h-[1px] w-6 bg-brand-gold" aria-hidden="true" />
+          </p>
+          <h2 className="mt-4 font-serif text-4xl font-medium leading-[1.08] tracking-[-0.02em] text-brand-ink sm:text-5xl">
+            Website Design, SEO &amp; Digital Growth Solutions.
+          </h2>
+          <p className="mx-auto mt-5 max-w-2xl font-sans text-base leading-relaxed text-brand-ink-muted">
+            Focused digital services built for businesses across India — from
+            your core website foundation to qualified enquiry generation.
           </p>
         </div>
 
-        <div className="mt-14 grid gap-5 lg:grid-cols-12">
-          {services.map((service, index) => (
+        <div className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {services.map((service) => (
             <ServiceCard
               key={service.id}
               service={service}
-              index={index}
               onSelectService={handleSelect}
             />
           ))}

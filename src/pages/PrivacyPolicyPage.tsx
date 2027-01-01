@@ -9,24 +9,24 @@ export function PrivacyPolicyPage() {
     window.scrollTo({ top: 0, behavior: "auto" });
     document.title = "Privacy Policy | Avijit Sarkar";
     return () => {
-      document.title = "Avijit Sarkar — Web Designer & Digital Growth Expert";
+      document.title =
+        "Avijit Sarkar — Website Design, SEO & Digital Growth Services in India";
     };
   }, []);
 
   return (
-    <div className="min-h-screen bg-brand-bg text-white">
-      <header className="sticky top-0 z-30 border-b border-white/10 bg-brand-bg/90 backdrop-blur-md">
+    <div className="min-h-screen bg-brand-cream text-brand-ink">
+      <header className="sticky top-0 z-30 border-b border-black/10 bg-brand-dark">
         <div className="mx-auto flex h-18 max-w-4xl items-center justify-between px-5 sm:px-8">
           <Link
             to="/"
-            aria-label="Return to Avijit Sarkar homepage"
             className="inline-flex items-center transition-opacity hover:opacity-90"
           >
-            <BrandLogo size="sm" />
+            <BrandLogo size="sm" tone="light" />
           </Link>
           <Link
             to="/"
-            className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.14em] text-brand-muted transition-colors hover:text-white"
+            className="inline-flex items-center gap-2 font-sans text-[11px] font-medium uppercase tracking-[0.18em] text-brand-light-muted transition-colors hover:text-brand-gold-light"
           >
             <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
             Back Home
@@ -35,22 +35,22 @@ export function PrivacyPolicyPage() {
       </header>
 
       <main id="main-content" className="mx-auto max-w-4xl px-5 py-16 sm:px-8 sm:py-24">
-        <p className="font-mono text-xs uppercase tracking-[0.2em] text-brand-cyan">
+        <p className="font-sans text-[11px] font-semibold uppercase tracking-[0.22em] text-brand-gold-deep">
           Legal &amp; Data Handling
         </p>
-        <h1 className="mt-4 font-display text-4xl font-semibold tracking-[-0.03em] text-white sm:text-5xl">
+        <h1 className="mt-4 font-serif text-5xl font-medium tracking-[-0.02em] text-brand-ink">
           Privacy Policy
         </h1>
-        <p className="mt-4 max-w-2xl text-base leading-relaxed text-brand-muted">
+        <p className="mt-4 max-w-2xl font-sans text-base leading-relaxed text-brand-ink-muted">
           This policy explains how information submitted through the{" "}
           {siteConfig.brandName} website is handled. It avoids unnecessary data
           collection and keeps enquiry details strictly for communication about
           your request.
         </p>
 
-        <div className="mt-12 space-y-10 border-t border-white/10 pt-10 text-brand-muted">
+        <div className="mt-12 space-y-10 border-t border-black/12 pt-10 text-brand-ink-muted">
           <section>
-            <h2 className="font-display text-xl font-semibold text-white">
+            <h2 className="font-serif text-2xl font-semibold text-brand-ink">
               1. Information You Provide
             </h2>
             <p className="mt-3 leading-relaxed">
@@ -62,7 +62,7 @@ export function PrivacyPolicyPage() {
           </section>
 
           <section>
-            <h2 className="font-display text-xl font-semibold text-white">
+            <h2 className="font-serif text-2xl font-semibold text-brand-ink">
               2. How Information Is Used
             </h2>
             <p className="mt-3 leading-relaxed">
@@ -75,19 +75,22 @@ export function PrivacyPolicyPage() {
           </section>
 
           <section>
-            <h2 className="font-display text-xl font-semibold text-white">
+            <h2 className="font-serif text-2xl font-semibold text-brand-ink">
               3. Delivery, Security &amp; Abuse Prevention
             </h2>
             <p className="mt-3 leading-relaxed">
               Enquiry submissions are validated before sending, checked against
               a hidden honeypot field, and transmitted only when a live form
-              endpoint (<code className="font-mono text-xs text-white">VITE_CONTACT_FORM_ENDPOINT</code>)
-              is configured by the site owner.
+              endpoint (
+              <code className="font-mono text-xs text-brand-ink">
+                VITE_CONTACT_FORM_ENDPOINT
+              </code>
+              ) is configured by the site owner.
             </p>
           </section>
 
           <section>
-            <h2 className="font-display text-xl font-semibold text-white">
+            <h2 className="font-serif text-2xl font-semibold text-brand-ink">
               4. Cookies &amp; Analytics
             </h2>
             <p className="mt-3 leading-relaxed">
@@ -99,38 +102,39 @@ export function PrivacyPolicyPage() {
           </section>
 
           <section>
-            <h2 className="font-display text-xl font-semibold text-white">
-              5. Your Choices &amp; Deletion Requests
+            <h2 className="font-serif text-2xl font-semibold text-brand-ink">
+              5. Contact &amp; Deletion Requests
             </h2>
             <p className="mt-3 leading-relaxed">
               You may request correction or deletion of any enquiry you have
-              previously sent by contacting the site owner directly once public
-              contact details are published on the main website.
+              previously sent by contacting {siteConfig.brandName} directly:
             </p>
-            {siteConfig.contact.email ? (
-              <p className="mt-3 text-white">
-                Contact email:{" "}
+            {siteConfig.contact.phone && (
+              <p className="mt-3 text-brand-ink">
+                Phone / WhatsApp:{" "}
+                <a
+                  href={`tel:${siteConfig.contact.phone.replace(/\s+/g, "")}`}
+                  className="font-medium text-brand-gold-deep underline underline-offset-4"
+                >
+                  {siteConfig.contact.phone}
+                </a>
+              </p>
+            )}
+            {siteConfig.contact.email && (
+              <p className="mt-2 text-brand-ink">
+                Email:{" "}
                 <a
                   href={`mailto:${siteConfig.contact.email}`}
-                  className="text-brand-cyan underline decoration-brand-cyan/40 underline-offset-4 hover:decoration-brand-cyan"
+                  className="font-medium text-brand-gold-deep underline underline-offset-4"
                 >
                   {siteConfig.contact.email}
                 </a>
-              </p>
-            ) : (
-              <p className="mt-3 rounded-lg border border-white/10 bg-brand-surface px-4 py-3 text-sm text-brand-muted">
-                Direct privacy contact email has not been configured yet for
-                this environment. Set{" "}
-                <code className="font-mono text-xs text-white">
-                  VITE_CONTACT_EMAIL
-                </code>{" "}
-                before publishing this site.
               </p>
             )}
           </section>
 
           <section>
-            <h2 className="font-display text-xl font-semibold text-white">
+            <h2 className="font-serif text-2xl font-semibold text-brand-ink">
               6. Updates to This Policy
             </h2>
             <p className="mt-3 leading-relaxed">

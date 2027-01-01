@@ -1,7 +1,5 @@
-"use client";
-
 import { useEffect, useState } from "react";
-import { Menu, ArrowUpRight } from "lucide-react";
+import { Menu } from "lucide-react";
 import { BrandLogo } from "@/components/brand/BrandLogo";
 import { MobileMenu } from "@/components/layout/MobileMenu";
 import { useSmoothScroll } from "@/hooks/useSmoothScroll";
@@ -15,9 +13,7 @@ export function Navbar() {
   const { scrollTo } = useSmoothScroll();
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 24);
-    };
+    const handleScroll = () => setScrolled(window.scrollY > 24);
     handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
@@ -37,10 +33,7 @@ export function Navbar() {
           setActiveHref(`#${visible[0].target.id}`);
         }
       },
-      {
-        rootMargin: "-35% 0px -50% 0px",
-        threshold: [0.1, 0.3, 0.6],
-      }
+      { rootMargin: "-35% 0px -50% 0px", threshold: [0.1, 0.3, 0.6] }
     );
 
     for (const id of sectionIds) {
@@ -67,24 +60,24 @@ export function Navbar() {
         className={cn(
           "fixed top-0 right-0 left-0 z-50 transition-all duration-300",
           scrolled
-            ? "border-b border-white/10 bg-brand-bg/85 backdrop-blur-xl shadow-[0_12px_40px_rgba(0,0,0,0.45)]"
-            : "border-b border-transparent bg-transparent"
+            ? "border-b border-brand-gold/25 bg-brand-dark/95 backdrop-blur-md shadow-[0_8px_32px_rgba(0,0,0,0.35)]"
+            : "border-b border-white/10 bg-brand-dark/85 backdrop-blur-sm"
         )}
       >
         <div className="mx-auto flex h-18 max-w-7xl items-center justify-between px-5 sm:px-8 lg:px-10">
-          {/* Left: Brand logo + wordmark */}
+          {/* Left: AS Logo + Serif Wordmark */}
           <a
             href="#home"
             onClick={(e) => handleNavClick(e, "#home")}
             className="inline-flex shrink-0 items-center transition-opacity hover:opacity-90"
           >
-            <BrandLogo size="sm" subtitle="Digital Growth" />
+            <BrandLogo size="sm" subtitle="Digital Growth" tone="light" />
           </a>
 
-          {/* Center: Desktop navigation */}
+          {/* Center: Clean uppercase navigation */}
           <nav
             aria-label="Primary navigation"
-            className="hidden items-center gap-1 lg:flex"
+            className="hidden items-center gap-6 lg:flex"
           >
             {siteConfig.navLinks.map((link) => {
               const isActive = activeHref === link.href;
@@ -94,17 +87,17 @@ export function Navbar() {
                   href={link.href}
                   onClick={(e) => handleNavClick(e, link.href)}
                   className={cn(
-                    "group relative px-3.5 py-2 text-[13px] font-medium tracking-[0.01em] transition-colors",
+                    "group relative py-2 font-sans text-[11px] font-medium uppercase tracking-[0.2em] transition-colors",
                     isActive
-                      ? "text-white"
-                      : "text-brand-muted hover:text-white"
+                      ? "text-brand-gold-light"
+                      : "text-brand-light-muted hover:text-white"
                   )}
                 >
                   {link.label}
                   <span
                     aria-hidden="true"
                     className={cn(
-                      "pointer-events-none absolute right-3.5 bottom-1 left-3.5 h-[1.5px] origin-left bg-gradient-to-r from-brand-cyan to-brand-blue transition-transform duration-300",
+                      "pointer-events-none absolute right-0 bottom-0 left-0 h-[1px] origin-left bg-brand-gold transition-transform duration-300",
                       isActive
                         ? "scale-x-100"
                         : "scale-x-0 group-hover:scale-x-100"
@@ -115,18 +108,14 @@ export function Navbar() {
             })}
           </nav>
 
-          {/* Right: Let's Talk CTA + Mobile toggle */}
+          {/* Right: Prominent gold CTA + mobile menu toggle */}
           <div className="flex items-center gap-3">
             <a
               href="#contact"
               onClick={(e) => handleNavClick(e, "#contact")}
-              className="group hidden items-center gap-1.5 rounded-full bg-brand-yellow px-4 py-2 text-[13px] font-semibold text-brand-bg transition-all duration-200 hover:bg-[#ffe055] hover:shadow-[0_0_24px_rgba(255,210,28,0.28)] sm:inline-flex"
+              className="hidden items-center justify-center rounded-sm bg-brand-gold px-5 py-2.5 font-sans text-[11px] font-semibold uppercase tracking-[0.18em] text-brand-dark transition-colors duration-200 hover:bg-brand-gold-light sm:inline-flex"
             >
               Let&apos;s Talk
-              <ArrowUpRight
-                className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                aria-hidden="true"
-              />
             </a>
 
             <button
@@ -135,7 +124,7 @@ export function Navbar() {
               aria-label="Open navigation menu"
               aria-expanded={mobileOpen}
               aria-controls="mobile-navigation-drawer"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-brand-surface/70 text-white transition-colors hover:border-brand-cyan/50 hover:text-brand-cyan lg:hidden"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-sm border border-white/20 text-brand-light transition-colors hover:border-brand-gold hover:text-brand-gold-light lg:hidden"
             >
               <Menu className="h-5 w-5" aria-hidden="true" />
             </button>

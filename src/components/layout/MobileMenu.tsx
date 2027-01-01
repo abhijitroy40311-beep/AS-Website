@@ -1,8 +1,6 @@
-"use client";
-
 import { useRef } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { ArrowUpRight, X } from "lucide-react";
+import { X } from "lucide-react";
 import { BrandLogo } from "@/components/brand/BrandLogo";
 import { useFocusTrap } from "@/hooks/useFocusTrap";
 import { siteConfig } from "@/data/site";
@@ -38,7 +36,7 @@ export function MobileMenu({
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.22 }}
-          className="fixed inset-0 z-[70] bg-brand-bg/90 backdrop-blur-xl lg:hidden"
+          className="fixed inset-0 z-[70] bg-black/75 backdrop-blur-sm lg:hidden"
           onClick={onClose}
         >
           <motion.div
@@ -53,72 +51,61 @@ export function MobileMenu({
             exit={{ x: "100%" }}
             transition={{ duration: 0.34, ease: [0.22, 1, 0.36, 1] }}
             onClick={(e) => e.stopPropagation()}
-            className="ml-auto flex h-full w-full max-w-sm flex-col justify-between border-l border-white/10 bg-[#050c1d] p-6 shadow-2xl outline-none"
+            className="ml-auto flex h-full w-full max-w-sm flex-col justify-between border-l border-brand-gold/25 bg-brand-dark p-6 shadow-2xl outline-none"
           >
             <div>
-              <div className="flex items-center justify-between border-b border-white/10 pb-5">
-                <BrandLogo size="sm" />
+              <div className="flex items-center justify-between border-b border-white/12 pb-5">
+                <BrandLogo size="sm" tone="light" />
                 <button
                   type="button"
                   onClick={onClose}
                   aria-label="Close navigation menu"
-                  className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-brand-surface text-white transition-colors hover:border-brand-cyan/50 hover:text-brand-cyan"
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-sm border border-white/20 text-brand-light transition-colors hover:border-brand-gold hover:text-brand-gold-light"
                 >
                   <X className="h-5 w-5" aria-hidden="true" />
                 </button>
               </div>
 
-              <nav aria-label="Mobile menu links" className="mt-8 flex flex-col gap-1">
+              <nav aria-label="Mobile menu links" className="mt-8 divide-y divide-white/10">
                 {siteConfig.navLinks.map((link, idx) => {
                   const isActive = activeHref === link.href;
                   return (
-                    <motion.a
+                    <a
                       key={link.href}
                       href={link.href}
-                      initial={{ opacity: 0, x: 18 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      transition={{
-                        delay: 0.06 + idx * 0.04,
-                        duration: 0.28,
-                        ease: [0.22, 1, 0.36, 1],
-                      }}
                       onClick={(e) => {
                         e.preventDefault();
                         onNavigate(link.href);
                       }}
                       className={cn(
-                        "flex items-center justify-between rounded-xl px-4 py-3.5 font-display text-2xl font-medium transition-colors",
+                        "flex items-baseline justify-between py-4 font-serif text-3xl font-medium transition-colors",
                         isActive
-                          ? "bg-brand-surface text-white"
-                          : "text-brand-muted hover:bg-brand-surface/60 hover:text-white"
+                          ? "text-brand-gold-light"
+                          : "text-brand-light hover:text-brand-gold-light"
                       )}
                     >
-                      <span className="flex items-baseline gap-3">
-                        <span className="font-mono text-[11px] text-brand-cyan">
-                          0{idx + 1}
-                        </span>
-                        {link.label}
+                      <span>{link.label}</span>
+                      <span className="font-mono text-[11px] text-brand-gold">
+                        0{idx + 1}
                       </span>
-                      <ArrowUpRight className="h-4 w-4 opacity-60" aria-hidden="true" />
-                    </motion.a>
+                    </a>
                   );
                 })}
               </nav>
             </div>
 
-            <div className="border-t border-white/10 pt-6">
+            <div className="border-t border-white/12 pt-6">
               <a
                 href="#contact"
                 onClick={(e) => {
                   e.preventDefault();
                   onNavigate("#contact");
                 }}
-                className="flex w-full items-center justify-center gap-2 rounded-full bg-brand-yellow px-5 py-3.5 text-sm font-semibold text-brand-bg transition-colors hover:bg-[#ffe055]"
+                className="flex w-full items-center justify-center rounded-sm bg-brand-gold px-5 py-3.5 font-sans text-xs font-semibold uppercase tracking-[0.18em] text-brand-dark transition-colors hover:bg-brand-gold-light"
               >
                 Let&apos;s Talk
-                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </a>
-              <p className="mt-4 text-center font-mono text-[11px] uppercase tracking-[0.18em] text-brand-muted">
+              <p className="mt-4 text-center font-sans text-[11px] uppercase tracking-[0.2em] text-brand-light-muted">
                 {siteConfig.tagline}
               </p>
             </div>

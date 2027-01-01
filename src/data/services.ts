@@ -8,10 +8,8 @@ export interface ServiceItem {
   title: string;
   shortTitle: string;
   description: string;
-  features: string[];
   ctaLabel: string;
-  accent: "blue" | "cyan" | "yellow" | "hybrid";
-  layoutSpan: "wide" | "compact";
+  topAccent: string;
   selectValue: ServiceOption;
 }
 
@@ -20,76 +18,66 @@ export const services: ServiceItem[] = [
     id: "web-design-development",
     index: "01",
     title: "Website Design & Development",
-    shortTitle: "Web Engineering",
+    shortTitle: "Custom Web Engineering",
     description:
-      "Modern, responsive, conversion-focused websites that establish credibility and turn visitors into potential customers.",
-    features: [
-      "Custom Website Design",
-      "Responsive Development",
-      "Landing Page Development",
-      "Performance Optimization",
-      "Conversion-Focused UX",
-    ],
+      "Modern, responsive, conversion-focused websites built to establish credibility and turn visitors into genuine business enquiries.",
     ctaLabel: "Plan Your Website",
-    accent: "blue",
-    layoutSpan: "wide",
+    topAccent: "border-t-[#C6A15B]",
     selectValue: "Website Design & Development",
   },
   {
     id: "seo-google-ranking",
     index: "02",
-    title: "SEO & Google Ranking",
-    shortTitle: "Search Visibility",
+    title: "SEO & Google Search Visibility",
+    shortTitle: "Technical & Local SEO",
     description:
-      "Improve your online visibility and help potential customers discover your business through strategic search engine optimization.",
-    features: [
-      "Technical SEO",
-      "On-Page SEO",
-      "Keyword Research",
-      "Local SEO",
-      "SEO Performance Monitoring",
-    ],
+      "Improve your organic discoverability across India through semantic structure, technical SEO, keyword architecture, and local search foundations.",
     ctaLabel: "Improve Visibility",
-    accent: "cyan",
-    layoutSpan: "compact",
+    topAccent: "border-t-[#3F4E5F]",
     selectValue: "SEO & Google Ranking",
   },
   {
     id: "business-growth-solutions",
     index: "03",
-    title: "Business Growth Solutions",
-    shortTitle: "Growth Strategy",
+    title: "Business Growth Strategy",
+    shortTitle: "Digital Direction",
     description:
-      "Build a stronger digital presence through thoughtful strategy, performance optimization, and intelligent digital solutions.",
-    features: [
-      "Digital Strategy",
-      "Website Optimization",
-      "Growth Consulting",
-      "Performance Analysis",
-      "Digital Experience Improvement",
-    ],
+      "Align messaging, user flow, and digital positioning so your online presence supports real commercial goals instead of guesswork.",
     ctaLabel: "Shape Your Strategy",
-    accent: "yellow",
-    layoutSpan: "compact",
+    topAccent: "border-t-[#8E7241]",
     selectValue: "Business Growth Solutions",
   },
   {
     id: "lead-generation",
     index: "04",
-    title: "Lead Generation",
-    shortTitle: "Acquisition Funnels",
+    title: "Lead Generation & Funnels",
+    shortTitle: "Enquiry Acquisition",
     description:
-      "Build a structured customer acquisition experience that helps attract relevant prospects and convert interest into enquiries.",
-    features: [
-      "Landing Page Strategy",
-      "Lead Generation Funnels",
-      "Conversion Optimization",
-      "Enquiry Form Optimization",
-      "Performance Tracking",
-    ],
+      "Build a structured acquisition experience with focused paths and clear calls-to-action that convert qualified interest into enquiries.",
     ctaLabel: "Build Your Funnel",
-    accent: "hybrid",
-    layoutSpan: "wide",
+    topAccent: "border-t-[#5B6C65]",
     selectValue: "Lead Generation",
+  },
+  {
+    id: "landing-page-cro",
+    index: "05",
+    title: "Landing Page Design & CRO",
+    shortTitle: "Conversion Optimization",
+    description:
+      "Purpose-built campaign and service landing pages shaped around clear hierarchy, readable proof, and frictionless enquiry forms.",
+    ctaLabel: "Optimize Conversions",
+    topAccent: "border-t-[#B08D48]",
+    selectValue: "Multiple Services / Full Growth Strategy",
+  },
+  {
+    id: "performance-optimization",
+    index: "06",
+    title: "Performance & Technical Audits",
+    shortTitle: "Speed & Accessibility",
+    description:
+      "Lean codebases, Core Web Vitals optimization, mobile responsiveness, and accessible markup engineered for dependable everyday speed.",
+    ctaLabel: "Request an Audit",
+    topAccent: "border-t-[#2C3138]",
+    selectValue: "Multiple Services / Full Growth Strategy",
   },
 ];

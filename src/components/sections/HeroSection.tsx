@@ -1,7 +1,6 @@
-import { ArrowDownRight, ArrowUpRight, CheckCircle2 } from "lucide-react";
+import { Phone } from "lucide-react";
 import { AnimatedHeadline } from "@/components/ui/AnimatedHeadline";
 import { useSmoothScroll } from "@/hooks/useSmoothScroll";
-import { services } from "@/data/services";
 import { siteConfig } from "@/data/site";
 
 export function HeroSection() {
@@ -10,67 +9,56 @@ export function HeroSection() {
   return (
     <section
       id="home"
-      className="relative flex min-h-[100svh] items-center overflow-hidden bg-brand-bg pt-24 pb-16 sm:pt-28 lg:pt-24 lg:pb-16"
+      className="relative flex min-h-[90svh] flex-col justify-between overflow-hidden bg-brand-dark pt-28 text-brand-light lg:min-h-[92svh]"
     >
-      {/* Subtle architectural coordinate grid */}
+      {/* Subtle warm radial editorial lighting */}
       <div
         aria-hidden="true"
-        className="bg-arch-grid pointer-events-none absolute inset-0 opacity-50 [mask-image:radial-gradient(ellipse_78%_70%_at_50%_38%,#000_35%,transparent_100%)]"
+        className="pointer-events-none absolute -top-32 right-0 h-[620px] w-[780px] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(198,161,91,0.14),transparent_65%)]"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute bottom-0 -left-24 h-[420px] w-[620px] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(198,161,91,0.06),transparent_70%)]"
       />
 
-      {/* Restrained directional ambient lighting */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-52 left-1/3 h-[560px] w-[1080px] -translate-x-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(7,91,255,0.18),transparent_65%)]"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute right-0 bottom-0 h-[1px] w-full bg-gradient-to-r from-transparent via-brand-cyan/25 to-transparent"
-      />
-
-      <div className="relative mx-auto grid w-full max-w-7xl items-center gap-14 px-5 sm:px-8 lg:grid-cols-12 lg:gap-12 lg:px-10">
-        {/* Left editorial hero column — immediate paint for crisp LCP */}
+      <div className="relative mx-auto grid w-full max-w-7xl flex-1 items-center gap-12 px-5 py-10 sm:px-8 lg:grid-cols-12 lg:py-16 lg:px-10">
+        {/* Left editorial serif column */}
         <div className="lg:col-span-7">
-          <p className="inline-flex items-center gap-2.5 font-mono text-[11px] uppercase tracking-[0.22em] text-brand-cyan">
-            <span className="h-[1px] w-7 bg-brand-cyan/80" aria-hidden="true" />
+          <p className="inline-flex items-center gap-3 font-sans text-[11px] font-medium uppercase tracking-[0.26em] text-brand-gold-light">
+            <span className="h-[1px] w-8 bg-brand-gold" aria-hidden="true" />
             Web Designer &amp; Digital Growth Expert · India
           </p>
 
           <AnimatedHeadline
             as="h1"
-            className="mt-6 text-[2.35rem] font-semibold leading-[1.03] tracking-[-0.035em] sm:text-5xl lg:text-[3.5rem] xl:text-[4.1rem]"
+            className="mt-7 font-serif text-[3.1rem] font-medium leading-[1.02] tracking-[-0.02em] sm:text-6xl lg:text-[4.8rem] xl:text-[5.35rem]"
             lines={[
-              { text: "Transform Your", className: "text-white" },
-              { text: "Online Presence.", className: "text-white" },
+              { text: "Transform Your", className: "text-brand-light" },
+              { text: "Online Presence.", className: "text-brand-light" },
               {
                 text: "Grow Your Business.",
-                className:
-                  "bg-gradient-to-r from-brand-cyan via-[#65d4ff] to-brand-yellow bg-clip-text text-transparent sm:whitespace-nowrap",
+                className: "text-brand-gold-light sm:whitespace-nowrap",
               },
             ]}
           />
 
-          <p className="mt-6 max-w-xl text-base leading-relaxed text-brand-muted sm:text-[1.08rem]">
+          <p className="mt-7 max-w-xl font-sans text-base leading-relaxed text-brand-light-muted sm:text-[1.06rem]">
             Custom website design, development, SEO, and lead generation
-            services built for businesses across India to attract attention,
-            generate qualified enquiries, and build a stronger online presence.
+            services crafted for businesses across India — turning first
+            impressions into qualified enquiries.
           </p>
 
-          {/* Primary + secondary CTA */}
-          <div className="mt-9 flex flex-wrap items-center gap-4">
+          {/* Primary filled gold + secondary outlined button */}
+          <div className="mt-10 flex flex-wrap items-center gap-4">
             <a
               href="#contact"
               onClick={(e) => {
                 e.preventDefault();
                 scrollTo("#contact", -68);
               }}
-              className="group inline-flex items-center justify-center gap-2 rounded-full bg-brand-yellow px-7 py-3.5 text-sm font-semibold text-brand-bg transition-all duration-200 hover:bg-[#ffe055] hover:shadow-[0_0_28px_rgba(255,210,28,0.28)]"
+              className="inline-flex items-center justify-center rounded-sm bg-brand-gold px-7 py-3.5 font-sans text-[12px] font-semibold uppercase tracking-[0.18em] text-brand-dark transition-colors duration-200 hover:bg-brand-gold-light"
             >
               Let&apos;s Grow Together
-              <ArrowUpRight
-                className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                aria-hidden="true"
-              />
             </a>
 
             <a
@@ -79,84 +67,83 @@ export function HeroSection() {
                 e.preventDefault();
                 scrollTo("#services", -68);
               }}
-              className="group inline-flex items-center justify-center gap-2 rounded-full border border-white/15 bg-white/[0.02] px-6 py-3.5 text-sm font-medium text-white transition-all duration-200 hover:border-brand-cyan/45 hover:bg-brand-surface/70"
+              className="inline-flex items-center justify-center rounded-sm border border-white/25 px-7 py-3.5 font-sans text-[12px] font-medium uppercase tracking-[0.18em] text-brand-light transition-colors duration-200 hover:border-brand-gold hover:text-brand-gold-light"
             >
-              Explore My Services
-              <ArrowDownRight
-                className="h-4 w-4 text-brand-cyan transition-transform duration-200 group-hover:translate-x-0.5 group-hover:translate-y-0.5"
-                aria-hidden="true"
-              />
+              Explore Services
             </a>
-          </div>
-
-          {/* Trust indicator line */}
-          <div className="mt-10 flex items-center gap-2.5 border-t border-white/10 pt-5 text-xs font-medium tracking-[0.02em] text-brand-muted sm:text-[13px]">
-            <CheckCircle2
-              className="h-4 w-4 shrink-0 text-brand-cyan"
-              aria-hidden="true"
-            />
-            <span>{siteConfig.trustLine}</span>
           </div>
         </div>
 
-        {/* Right executive practice index */}
-        <aside aria-label="Core disciplines overview" className="lg:col-span-5">
-          <div className="relative overflow-hidden rounded-2xl border border-white/12 bg-gradient-to-b from-[#071329]/85 to-[#040915]/92 p-6 shadow-[0_24px_70px_rgba(0,0,0,0.45)] sm:p-7">
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute -top-20 -right-16 h-52 w-52 rounded-full bg-brand-blue/16 blur-[72px]"
-            />
-
-            <div className="relative flex items-center justify-between border-b border-white/10 pb-4">
-              <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-brand-cyan">
-                Core Capabilities
-              </span>
-              <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-brand-muted">
-                01 — 04
-              </span>
-            </div>
-
-            <ul className="relative mt-2 divide-y divide-white/8">
-              {services.map((service) => (
-                <li key={service.id}>
-                  <a
-                    href="#services"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      scrollTo("#services", -68);
-                    }}
-                    className="group flex items-center justify-between gap-4 py-4 transition-colors"
-                  >
-                    <div className="min-w-0">
-                      <div className="flex items-baseline gap-3">
-                        <span className="font-mono text-[11px] text-brand-muted transition-colors group-hover:text-brand-cyan">
-                          {service.index}
-                        </span>
-                        <span className="truncate font-display text-[15px] font-medium text-white transition-colors group-hover:text-brand-cyan sm:text-base">
-                          {service.title}
-                        </span>
-                      </div>
-                      <p className="mt-1 pl-7 text-xs text-brand-muted/85">
-                        {service.shortTitle}
-                      </p>
-                    </div>
-                    <ArrowUpRight
-                      className="h-4 w-4 shrink-0 text-white/35 transition-all duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-brand-yellow"
-                      aria-hidden="true"
-                    />
-                  </a>
-                </li>
-              ))}
-            </ul>
-
-            <div className="relative mt-3 flex items-center justify-between border-t border-white/10 pt-4 text-[11px] text-brand-muted">
-              <span>Built for clarity, speed &amp; enquiries</span>
-              <span className="font-mono uppercase tracking-[0.14em] text-brand-yellow">
-                AS Studio
+        {/* Right decorative brand monogram watermark */}
+        <div
+          aria-hidden="true"
+          className="relative hidden items-center justify-center lg:col-span-5 lg:flex"
+        >
+          <div className="relative flex h-[340px] w-[340px] items-center justify-center rounded-full border border-brand-gold/20 xl:h-[390px] xl:w-[390px]">
+            <div className="absolute inset-6 rounded-full border border-white/8" />
+            <div className="flex flex-col items-center">
+              <img
+                src="/brand/as-logo.svg"
+                alt=""
+                width={200}
+                height={103}
+                className="w-44 opacity-85 xl:w-52"
+              />
+              <span className="mt-6 font-sans text-[10px] uppercase tracking-[0.34em] text-brand-gold-light/80">
+                Digital Growth Studio
               </span>
             </div>
           </div>
-        </aside>
+        </div>
+      </div>
+
+      {/* Bottom supporting contact & quick links bar */}
+      <div className="relative border-t border-white/10">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-5 py-5 text-[11px] uppercase tracking-[0.18em] text-brand-light-muted sm:px-8 lg:px-10">
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+            {siteConfig.contact.phone && (
+              <a
+                href={`tel:${siteConfig.contact.phone.replace(/\s+/g, "")}`}
+                className="inline-flex items-center gap-2 text-brand-light transition-colors hover:text-brand-gold-light"
+              >
+                <Phone className="h-3.5 w-3.5 text-brand-gold" aria-hidden="true" />
+                {siteConfig.contact.phone}
+              </a>
+            )}
+            {siteConfig.contact.whatsapp && (
+              <a
+                href={`https://wa.me/${siteConfig.contact.whatsapp.replace(/[^0-9]/g, "")}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="transition-colors hover:text-brand-gold-light"
+              >
+                WhatsApp Direct
+              </a>
+            )}
+          </div>
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+            <a
+              href="#process"
+              onClick={(e) => {
+                e.preventDefault();
+                scrollTo("#process", -68);
+              }}
+              className="transition-colors hover:text-brand-light"
+            >
+              Our Process
+            </a>
+            <a
+              href="#portfolio"
+              onClick={(e) => {
+                e.preventDefault();
+                scrollTo("#portfolio", -68);
+              }}
+              className="transition-colors hover:text-brand-light"
+            >
+              Selected Work
+            </a>
+          </div>
+        </div>
       </div>
     </section>
   );
